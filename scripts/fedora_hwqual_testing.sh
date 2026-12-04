@@ -83,6 +83,8 @@ while IFS= read -r choice; do
     fi
 done
 
+echo $test_suite
+
 # Create log file
 FULL_LOG="/root/hardware_validation.log"
 touch "$FULL_LOG"

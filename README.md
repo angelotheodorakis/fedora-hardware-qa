@@ -125,7 +125,31 @@ It will then start running in a `tmux` environment. The primary steps will be di
 
 ![testing-script-ui.png](./screenshots/testing-script-ui.png)
 
-The script is a collection of benchmark and stress tests separated into 5 main categories.
+### Script testing modes
+
+Once the script is executed a prompt will appear with the following 2 options:
+
+1. Basic test suite
+2. Extended test suite
+
+#### Basic test suite
+
+This option is intended for device manufacturers and QA teams who want to run a quick stability test. The test should only take roughly up to 15 minutes.
+
+The tests which will be performed are:
+
+- CPU: 5 minute stress test using `stress`
+- GPU: Single benchmark run full screen of `glxmark2`
+- RAM: A roughly 2 minute stress test using `sysbench memory`
+- Drive: A quick quick `sysbench fileio` against 15G size page files
+
+After these tests are executed, an html report will be generated using the same template as seen below. Fields for tests from the extended test suite will be left blank but can be ignored.
+
+#### Extended test suite
+
+This option is intended as a much more extended test, primarily aimed towards the Fedora community QA testers and hardware enthusiasts who would like to contribute to the Fedora Ready hardware validation program. The entire suite of tests can take up to 8 hours or even more.
+
+This full suite of tests is a collection of benchmark and stress tests separated into 5 main categories.
 
 CPU, GPU, RAM, Drive, OS
 
@@ -324,5 +348,7 @@ Additionally, we create and link the following 2 reports to the template so we h
 
 # TODO
 
+* Move this doc to Fedora Docs
 * Results publishing page with tester's report.
 * Report template
+* More info on progress here: https://forge.fedoraproject.org/marketing/tickets/issues/213
